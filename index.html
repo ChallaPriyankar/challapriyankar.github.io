@@ -123,14 +123,14 @@ function label(){pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-l
 pause.onclick=()=>{paused=!paused;label();if(!paused)requestAnimationFrame(tick)};label();draw();requestAnimationFrame(tick);
 const data=[
 ["Distributed Task Queue", "Java · Spring Boot · Kafka · PostgreSQL", "An API accepts jobs while a separate worker processes them. A transactional outbox keeps tasks and publication records together. Failed jobs can retry or move to a dead-letter queue.", "distributed-task-queue"],
-["PageProof", "Python · FastAPI · FAISS · Ollama", "Ask questions across local PDFs and trace answers to specific pages. Hybrid search and SQL table lookup achieved 83.2% accuracy on 101 manually graded questions across 18 PDFs.", "pageproof"],
+["PageProof", "Python · FastAPI · FAISS · Ollama", "Ask questions across local PDFs and trace answers to specific pages. Hybrid search and SQL table lookup achieved 83.2% accuracy on 101 manually graded questions across 18 PDFs.", "https://challapriyankar.github.io/pageproof.html"],
 ["AI Voice Receptionist", "Node.js · ElevenLabs · n8n", "A prototype for UK garages that collects vehicle details, confirms a preferred date and sends a callback request to staff after the caller gives consent.", "ai-voice-receptionist"],
 ["Credit Risk", "Python · Random forest", "On 6,000 held-out Taiwanese accounts, random forest raised default recall from 54.41% to 58.85% over logistic regression at a 25% threshold. Precision dipped from 52.21% to 51.45%.", "AI-Credit-Risk-and-Loan-Default-Prediction-Platform"],
 ["Job Search Agent", "Python · SQLite · Tailscale", "Ranks openings from 55 employer boards by skill match and flags new listings on a private mobile dashboard.", "job-shortlist"],
 ["NSE Paper Trading Agent", "Python · ML · Monte Carlo", "Compares momentum, machine learning and risk-filtered ML using three independent ₹10,000 simulated accounts. Tracks orders, fills, holdings and returns.", "nse-ml-paper-trading"],
 ["Dragon’s Eye", "Python · Falcon · Flask", "A Dungeon Master chatbot that generates stories and applies game rules. Prompt chaining brought average generation time below three seconds in project tests.", "Dragons-Eye"],
 ["Mawa","Mobile web","Mawa is a working prototype for finding and tracking jobs. You can filter openings by location, explore listings on a map and track your applications. The app is still in development."]];
-const link=r=>r?'<a class=link href="https://github.com/ChallaPriyankar/'+r+'">View on GitHub ↗</a>':'';
+const link=r=>r?(r.startsWith('http')?'<a class=link href="'+r+'">View product ↗</a>':'<a class=link href="https://github.com/ChallaPriyankar/'+r+'">View on GitHub ↗</a>'):'';
 data.slice(0,3).forEach(([n,s,p,r],i)=>{
 let art='';
 if(i===0){
