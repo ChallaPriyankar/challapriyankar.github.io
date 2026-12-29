@@ -127,9 +127,8 @@
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .button:hover { transform:none; } }
     .plans { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
     .plans article { display:flex; flex-direction:column; padding:22px; border:1px solid var(--rule); background:var(--white); }
-    .plans article:nth-child(2) { border-color:var(--blue); background:var(--blue-soft); }
     .plans h3 { margin:0 0 12px; }
-    .plans h3 small { color:var(--blue); font-size:.8rem; }
+    .plans .limit { margin-top:12px; font-size:.94rem; }
     .plans strong { font:2.4rem Georgia,serif; }
     .plans article > small { margin-top:auto; padding-top:14px; border-top:1px solid var(--rule); }
     #pricing .split { margin-top:30px; }
@@ -229,12 +228,15 @@
         </div>
         <div class="plans" aria-live="polite">
           <article><h3>Starter</h3><strong data-uk="£499">₹29,999</strong>
+            <b class="limit">Up to 20 MiB and 500 pages per PDF</b>
             <p>Search across PDFs and check page citations. Enter your own questions.</p>
             <small>Optional maintenance · <span data-uk="£99">₹6,000</span>/year</small></article>
-          <article><h3>Professional <small>Recommended</small></h3><strong data-uk="£899">₹49,999</strong>
+          <article><h3>Professional</h3><strong data-uk="£899">₹49,999</strong>
+            <b class="limit">Up to 100 MiB and 2,000 pages per PDF</b>
             <p>Everything in Starter, plus suggested questions based on document headings and fields.</p>
             <small>Optional maintenance · <span data-uk="£179">₹10,000</span>/year</small></article>
           <article><h3>Enterprise</h3><strong data-uk="£1,799">₹99,999</strong>
+            <b class="limit">Up to 500 MiB and 10,000 pages per PDF</b>
             <p>Everything in Professional, plus AI-generated questions for comparing selected files.</p>
             <small>Optional maintenance · <span data-uk="£359">₹20,000</span>/year</small></article>
         </div>
@@ -261,7 +263,7 @@
       <section class="split" id="faq">
         <div><div class="kicker">FAQ</div><h2>Before your demo</h2></div>
         <div>
-          <details><summary>Which documents can I upload?</summary><p>Use text-based PDFs. Image-only scans need OCR first. Default limits per PDF are 20 MiB, 500 pages and 5,000 text chunks.</p></details>
+          <details><summary>Which documents can I upload?</summary><p>Use text-based PDFs. Image-only scans need OCR first. See the <a href="#pricing" style="text-decoration:underline">plan limits</a> for file size and page count. Each PDF must also fit the plan’s searchable text limit.</p></details>
           <details><summary>How do I verify an answer?</summary><p>Expand the source for the filename, page and excerpt. Review the original in context, especially for legal or accounting decisions.</p></details>
           <details><summary>What if the answer is missing?</summary><p>You may see “Insufficient evidence in the selected documents.” Check which PDFs are selected and try the terms used in the source.</p></details>
           <details><summary>Can I install it on my existing computer?</summary><p>Local CPU and GPU configurations are available. Share your operating system, RAM, free storage, GPU and typical PDF size for a suitability check.</p></details>
