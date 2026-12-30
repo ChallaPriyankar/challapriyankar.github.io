@@ -133,6 +133,7 @@
     .plans article > small { margin-top:auto; padding-top:14px; border-top:1px solid var(--rule); }
     #pricing .split { margin-top:30px; }
     @media(max-width:850px) { .plans { grid-template-columns:1fr; } }
+    #watch video { display:block; width:100%; height:auto; max-width:960px; margin:24px auto 0; border-radius:6px; background:#101d2a; }
   </style>
 </head>
 <body>
@@ -159,7 +160,7 @@
           <p class="lead">Ask a question in plain English across contracts, reports and manuals. FileSays shows you the answer alongside the passage it came from, so you can check the wording yourself.</p>
           <div class="actions">
             <a class="button primary" href="mailto:challapriyankar07@gmail.com?subject=FileSays%20demo%20request">Book a free demo</a>
-            <a class="button secondary" href="#demo">See how it works</a>
+            <a class="button secondary" href="#watch">Watch 30-second demo</a>
           </div>
         </div>
         <div class="document-scene" aria-label="Illustration of a document and a question">
@@ -173,6 +174,15 @@
           </div>
           <div class="question-card"><div class="question-label">Illustrative question</div><p>When does a request need department lead review?</p></div>
         </div>
+      </section>
+
+      <section id="watch" aria-labelledby="watch-title">
+        <div class="kicker">30-second demo · Fictional audit records</div>
+        <h2 id="watch-title">How much inventory did the auditor flag?</h2>
+        <p>Watch FileSays find the total in a balance sheet and the amount in question in an audit report. Open each citation to check the figures.</p>
+        <video controls playsinline preload="metadata" width="1600" height="900" aria-label="FileSays audit demo with on-screen captions" poster="assets/filesays/audit-cover.jpg" src="assets/filesays/audit-demo.mp4">
+          <a href="assets/filesays/audit-demo.mp4">Download the 30-second demo</a>
+        </video>
       </section>
 
       <section id="demo">
