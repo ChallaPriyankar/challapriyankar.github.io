@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FileSays | Ask questions across PDFs and check the source</title>
+  <meta name="description" content="Search contracts, audit reports, policies and manuals in plain English. See FileSays answer with page references and request a free demo.">
+  <link rel="canonical" href="https://challapriyankar.github.io/filesays.html">
+  <meta property="og:title" content="FileSays | Ask questions across PDFs and check the source">
+  <meta property="og:description" content="Search contracts, audit reports, policies and manuals in plain English. See FileSays answer with page references and request a free demo.">
+  <meta property="og:url" content="https://challapriyankar.github.io/filesays.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://challapriyankar.github.io/assets/filesays/answer.png">
+  <meta property="og:image:alt" content="FileSays showing the display code and supporting manual excerpt">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --paper: #f4f1e9;
+      --paper-deep: #e9e4d9;
+      --ink: #17212b;
+      --muted: #505962;
+      --rule: #d4cec2;
+      --blue: #2357d9;
+      --blue-soft: #dce6ff;
+      --orange: #e77945;
+      --white: #fffdf8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1160px, calc(100% - 44px)); margin: 0 auto; }
+    header { padding: 25px 0; border-bottom: 1px solid var(--rule); }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.035em; }
+    .brand-mark { width: 32px; height: 32px; display: grid; place-items: center; }
+    .brand-mark svg { width: 32px; height: 32px; }
+    .nav-links { display: flex; gap: 27px; color: var(--muted); font-size: .9rem; }
+    .nav-links a:hover { color: var(--ink); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, .82fr); gap: 86px; align-items: center; padding: 72px 0; }
+    .kicker { color: var(--blue); font-size: .76rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.055em; }
+    h1 { max-width: 680px; margin: 15px 0 22px; font-size: clamp(3rem, 5.7vw, 5.2rem); line-height: .93; }
+    .lead { max-width: 560px; margin: 0; color: var(--muted); font-size: 1.15rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 31px; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 18px; border: 1px solid var(--ink); border-radius: 3px; font-size: .9rem; font-weight: 750; transition: transform .18s ease, background .18s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button.primary { border-color: var(--blue); color: white; background: var(--blue); }
+    .button.secondary { background: transparent; }
+    .document-scene { position: relative; min-height: 470px; }
+    .document { position: absolute; right: 28px; top: 12px; width: min(355px, 82%); padding: 29px 27px 31px; background: var(--white); border: 1px solid #cbc4b8; box-shadow: 14px 17px 0 var(--paper-deep); transform: rotate(2deg); }
+    .doc-top { display: flex; justify-content: space-between; padding-bottom: 20px; border-bottom: 2px solid var(--ink); font-size: .7rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .doc-title { margin: 28px 0 20px; font-family: Georgia, serif; font-size: 1.75rem; line-height: 1.06; }
+    .doc-line { height: 7px; margin: 10px 0; background: #dfe0de; }
+    .doc-line.short { width: 63%; } .doc-line.mid { width: 82%; }
+    .highlight { display: inline; padding: 2px 4px; background: #ffde9f; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+    .question-card { position: absolute; bottom: 30px; left: 0; width: min(310px, 80%); padding: 18px 19px; background: var(--ink); color: var(--white); box-shadow: 8px 8px 0 var(--orange); }
+    .question-label { color: #a9c1ff; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .question-card p { margin: 9px 0 0; font-family: Georgia, serif; font-size: 1.15rem; line-height: 1.2; }
+    section { padding: 68px 0; border-top: 1px solid var(--rule); }
+    .split { display: grid; grid-template-columns: .75fr 1.25fr; gap: 90px; align-items: start; }
+    h2 { max-width: 550px; margin: 9px 0 18px; font-size: clamp(2.45rem, 4vw, 4rem); line-height: .99; }
+    .section-copy { max-width: 580px; color: var(--muted); font-size: 1.03rem; }
+    .note { margin-top: 28px; padding: 16px 18px; border-left: 3px solid var(--orange); color: var(--ink); background: rgba(255,253,248,.62); font-size: .92rem; }
+    .workflow { display: grid; gap: 0; border-top: 1px solid var(--ink); }
+    .step { display: grid; grid-template-columns: 46px 175px 1fr; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--rule); }
+    .step-index { color: var(--blue); font-size: .84rem; font-weight: 800; }
+    .step h3 { margin: 0; font-size: 1rem; }
+    .step p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .fit-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1px solid var(--ink); }
+    .fit { padding: 25px 23px 26px 0; border-bottom: 1px solid var(--rule); }
+    .fit:nth-child(even) { padding-left: 23px; border-left: 1px solid var(--rule); }
+    .fit h3 { margin: 0 0 9px; font-size: 1.03rem; }
+    .fit p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .cta { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; padding: 38px 0; }
+    .cta h2 { margin-bottom: 9px; }
+    .cta p { margin: 0; color: var(--muted); }
+    footer { padding: 28px 0 42px; color: var(--muted); font-size: .86rem; }
+    footer .shell { display: flex; justify-content: space-between; gap: 20px; }
+    @media (max-width: 820px) {
+      .hero, .split { grid-template-columns: 1fr; gap: 55px; }
+      .hero { padding: 44px 0; }
+      .document-scene { min-height: 420px; max-width: 570px; }
+      .step { grid-template-columns: 38px 1fr; }
+      .step p { grid-column: 2; }
+      .fit-list { grid-template-columns: 1fr; }
+      .fit:nth-child(even) { padding-left: 0; border-left: 0; }
+      .cta { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .shell { width: min(100% - 28px, 1160px); }
+      .nav-links { gap: 13px; }
+      .nav-links a:first-child { display: none; }
+      h1 { font-size: clamp(2.5rem, 11vw, 3.6rem); }
+      .document { right: 5px; width: 83%; }
+      .question-card { left: 0; width: 78%; }
+      footer .shell { flex-direction: column; }
+    }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    nav a, footer a, .cta p a { display:inline-flex; align-items:center; min-height:44px; }
+    footer a, .cta p a { text-decoration:underline; }
+    .document-scene { display:grid; min-height:0; }
+    .document { position:relative; justify-self:end; top:0; }
+    .question-card { position:relative; bottom:auto; margin-top:-18px; }
+    .fit strong { display:block; margin-bottom:8px; font:1.35rem/1.3 Georgia,serif; }
+    details { border-top:1px solid var(--rule); padding:12px 0; }
+    summary { cursor:pointer; font-weight:650; padding:10px 0; }
+    .shots { display:flex; flex-wrap:wrap; gap:6px; margin:24px 0 16px; }
+    .shots button { background:none; color:var(--ink); font:inherit; padding:10px 14px; border:1px solid var(--rule); cursor:pointer; }
+    .shots [aria-pressed=true] { background:var(--ink); color:white; }
+    figure { margin:0; }
+    figure img { width:100%; display:block; border:1px solid var(--rule); }
+    figcaption { margin:12px 0; color:var(--muted); }
+    #demo h2 { max-width:100%; }
+    .fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    input { width:100%; padding:10px; font:inherit; border:1px solid var(--muted); background:var(--white); }
+    output { display:block; margin-top:16px; font-weight:650; overflow-wrap:anywhere; }
+    @media(max-width:1000px) { .split { grid-template-columns:1fr; gap:20px; } }
+    @media(max-width:520px) {
+      .nav-links a:nth-child(2) { display:none; }
+      section { padding:42px 0; }
+      .document { width:94%; padding:18px; }
+      .fields { grid-template-columns:1fr; }
+      .button { width:100%; text-align:center; }
+      .hero { gap:32px; }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .button:hover { transform:none; } }
+    .plans { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .plans article { display:flex; flex-direction:column; padding:22px; border:1px solid var(--rule); background:var(--white); }
+    .plans h3 { margin:0 0 12px; }
+    .plans .limit { margin-top:12px; font-size:.94rem; }
+    .plans strong { font:2.4rem Georgia,serif; }
+    .plans article > small { margin-top:auto; padding-top:14px; border-top:1px solid var(--rule); }
+    #pricing .split { margin-top:30px; }
+    @media(max-width:850px) { .plans { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M16 10H9v28h7M32 10h7v28h-7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M19 24h10" stroke="var(--orange)" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg></span><span>FileSays</span></a>
+        <div class="nav-links">
+          <a href="#where-it-fits">Use cases</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="shell">
+      <section class="hero" style="border-top:0">
+        <div>
+          <div class="kicker">Document Q&amp;A for business teams</div>
+          <h1>Ask your PDFs.<br>Find the page that answers.</h1>
+          <p class="lead">Ask a question in plain English across contracts, reports and manuals. FileSays shows you the answer alongside the passage it came from, so you can check the wording yourself.</p>
+          <div class="actions">
+            <a class="button primary" href="mailto:challapriyankar07@gmail.com?subject=FileSays%20demo%20request">Book a free demo</a>
+            <a class="button secondary" href="#demo">See how it works</a>
+          </div>
+        </div>
+        <div class="document-scene" aria-label="Illustration of a document and a question">
+          <div class="document">
+            <div class="doc-top"><span>Operations manual</span><span>p. 14</span></div>
+            <div class="doc-title">Approval and escalation</div>
+            <div class="doc-line mid"></div><div class="doc-line"></div>
+            <p style="font-family:Georgia,serif;font-size:.94rem;line-height:1.5">Requests above the agreed threshold must be reviewed by the department lead before they move to the final approval stage.</p>
+            <div class="doc-line short"></div><div class="doc-line mid"></div>
+            <p style="font-family:Georgia,serif;font-size:.94rem;line-height:1.5">The <span class="highlight">department lead review</span> is required before escalation.</p>
+          </div>
+          <div class="question-card"><div class="question-label">Illustrative question</div><p>When does a request need department lead review?</p></div>
+        </div>
+      </section>
+
+      <section id="demo">
+        <div class="kicker">Product walkthrough · Fictional equipment manual</div>
+        <h2>From a question to the exact passage.</h2>
+        <div class="shots" role="group" aria-label="Choose a screenshot" hidden></div>
+        <figure>
+          <a href="assets/filesays/answer.png" title="Open full-size screenshot"><img src="assets/filesays/answer.png" width="1240" height="881" style="height:auto" alt="FileSays cites manual.pdf, page 1, with the passage confirming display code OR-417."></a>
+          <figcaption aria-live="polite">The display code is OR-417. Expand the citation to check page 1 of the manual.</figcaption>
+        </figure>
+      </section>
+      <section id="where-it-fits">
+        <div class="kicker">Industry examples</div>
+        <h2>What would you ask?</h2>
+        <div class="fit-list">
+          <article class="fit"><h3>Chartered accountants</h3><strong>“Which note explains the change in receivables?”</strong><p>Trace figures in financial reports to disclosures. Check audit files, regulatory circulars and internal compliance guidance during review.</p></article>
+          <article class="fit"><h3>Lawyers</h3><strong>“How much notice does the renewal clause require?”</strong><p>Find obligations and exceptions in contracts and open the original wording for legal review.</p></article>
+          <article class="fit"><h3>Warehouses and logistics</h3><strong>“Who signs off on a damaged delivery?”</strong><p>Locate the right step in receiving procedures, safety guidelines and equipment manuals before escalating.</p></article>
+          <article class="fit"><h3>Corporate teams</h3><strong>“Which expenses need advance approval?”</strong><p>Resolve routine policy questions using employee handbooks, internal reports and technical manuals.</p></article>
+        </div>
+        <div class="actions"><a class="button primary" href="mailto:challapriyankar07@gmail.com?subject=FileSays%20demo%20request">Book a free demo</a></div>
+      </section>
+      <section class="split" id="how-it-works">
+        <div><div class="kicker">How it works</div><h2>Follow the evidence.</h2>
+          <p class="section-copy">FileSays looks up passages before drafting a response. This approach is called retrieval-augmented generation (RAG).</p>
+          <p class="note">If it can’t support an answer, FileSays can flag insufficient evidence. It can still miss details or make mistakes. Check the original before acting.</p>
+        </div>
+        <div class="workflow">
+          <div class="step"><div class="step-index">01</div><h3>Add PDFs</h3><p>FileSays extracts text, splits it into passages and indexes them with page references.</p></div>
+          <div class="step"><div class="step-index">02</div><h3>Find passages</h3><p>Search the whole library or select files. FileSays ranks passages by wording and meaning.</p></div>
+          <div class="step"><div class="step-index">03</div><h3>Draft an answer</h3><p>A local language model uses the question and retrieved passages to compose a response.</p></div>
+          <div class="step"><div class="step-index">04</div><h3>Check the source</h3><p>Expand a citation to read the excerpt, see the filename and page number, or open the original PDF.</p></div>
+        </div>
+      </section>
+      <section class="split">
+        <div><div class="kicker">Why FileSays</div><h2>One library for recurring questions.</h2></div>
+        <div class="section-copy">General AI chat tools can also read PDFs and cite sources. FileSays keeps a searchable library on your machine. Select just the relevant files for each question, then go straight to the cited page.
+        <p>Discuss your workflow directly with the developer. Custom integrations, installation on company hardware and ongoing support depend on a technical review and an agreed scope.</p></div>
+      </section>
+      <section class="split" id="privacy">
+        <div><div class="kicker">Deployment and privacy</div><h2>Where do your files go?</h2></div>
+        <div class="section-copy">The local setup stores uploaded originals and readable extracted text in SQLite, with a FAISS search index on the host. Retrieval runs locally and answers use the local Ollama API. This setup requires no external AI API for questions.
+        <p>Installation downloads software and models. Local processing alone doesn’t guarantee offline operation. Verify network isolation on the target machine if required.</p>
+        <p class="note">The current setup is for one trusted user on localhost. It has no built-in sign-in or separate user libraries. Keep it off shared networks and use fictional documents for demos.</p></div>
+      </section>
+      <section id="pricing">
+        <div class="kicker">Pricing · One workstation</div>
+        <h2>One-time installation</h2>
+        <p>Every plan includes model setup, initial document indexing, operator training and 30 days of support. No mandatory subscription.</p>
+        <div class="shots" role="group" aria-label="Pricing region" id="markets">
+          <button aria-pressed="true" data-region="india">India · ₹</button>
+          <button aria-pressed="false" data-region="uk">UK · £</button>
+        </div>
+        <div class="plans" aria-live="polite">
+          <article><h3>Starter</h3><strong data-uk="£499">₹29,999</strong>
+            <b class="limit">Up to 20 MiB and 500 pages per PDF</b>
+            <p>Search across PDFs and check page citations. Enter your own questions.</p>
+            <small>Optional maintenance · <span data-uk="£99">₹6,000</span>/year</small></article>
+          <article><h3>Professional</h3><strong data-uk="£899">₹49,999</strong>
+            <b class="limit">Up to 100 MiB and 2,000 pages per PDF</b>
+            <p>Everything in Starter, plus suggested questions based on document headings and fields.</p>
+            <small>Optional maintenance · <span data-uk="£179">₹10,000</span>/year</small></article>
+          <article><h3>Enterprise</h3><strong data-uk="£1,799">₹99,999</strong>
+            <b class="limit">Up to 500 MiB and 10,000 pages per PDF</b>
+            <p>Everything in Professional, plus AI-generated questions for comparing selected files.</p>
+            <small>Optional maintenance · <span data-uk="£359">₹20,000</span>/year</small></article>
+        </div>
+        <p class="note"><b>Five-business-day pilot · <span data-uk="£249">₹15,000</span></b><br>Try FileSays on one compatible workstation. Proceed within 30 days of the report and we’ll credit the full pilot fee toward installation.</p>
+        <div class="split">
+          <div>We check hardware compatibility before installation. Hardware, OCR, integrations and additional workstations cost extra. We confirm applicable taxes and final terms in writing.
+          <div class="actions">
+            <a class="button primary" href="mailto:challapriyankar07@gmail.com?subject=FileSays%20demo%20request">Book a free demo</a>
+            <a class="button secondary" href="mailto:challapriyankar07@gmail.com?subject=FileSays%20quotation%20request">Request a customised quotation</a>
+          </div></div>
+          <div>Annual maintenance covers ongoing support and updates. You can keep using your installation without renewing.
+        <details style="margin-top:24px"><summary>Estimate the value of time saved</summary>
+          <p>Illustrative only, assuming 22 workdays per month. Productivity value excludes ongoing costs and does not guarantee cash savings.</p>
+          <div class="fields">
+            <label>Employees<input type="number" min="1" step="1" value="5"></label>
+            <label>Minutes saved per person daily<input type="number" min="0" max="1440" step="any" value="10"></label>
+            <label>Hourly cost (<span data-uk="£">₹</span>)<input type="number" min="0" step="any" value="300"></label>
+            <label>Installation cost (<span data-uk="£">₹</span>)<input type="number" min="0" step="any" placeholder="Enter your estimate"></label>
+          </div>
+          <output aria-live="polite"></output>
+        </details></div>
+        </div>
+      </section>
+      <section class="split" id="faq">
+        <div><div class="kicker">FAQ</div><h2>Before your demo</h2></div>
+        <div>
+          <details><summary>Which documents can I upload?</summary><p>Use text-based PDFs. Image-only scans need OCR first. See the <a href="#pricing" style="text-decoration:underline">plan limits</a> for file size and page count. Each PDF must also fit the plan’s searchable text limit.</p></details>
+          <details><summary>How do I verify an answer?</summary><p>Expand the source for the filename, page and excerpt. Review the original in context, especially for legal or accounting decisions.</p></details>
+          <details><summary>What if the answer is missing?</summary><p>You may see “Insufficient evidence in the selected documents.” Check which PDFs are selected and try the terms used in the source.</p></details>
+          <details><summary>Can I install it on my existing computer?</summary><p>Local CPU and GPU configurations are available. Share your operating system, RAM, free storage, GPU and typical PDF size for a suitability check.</p></details>
+          <details><summary>Do I need internet access?</summary><p>Plan for downloads during setup. The configured local models can run without a cloud AI service. Test offline requirements before rollout.</p></details>
+          <details><summary>Can I use confidential documents?</summary><p>Use fictional files for the demo. Have IT review device access, readable storage, backups and network settings before considering sensitive files.</p></details>
+          <details><summary>Can several employees share one installation?</summary><p>The current app has no individual accounts or access controls. A shared deployment needs additional engineering and IT review.</p></details>
+          <details><summary>What does support cost?</summary><p>Each plan includes 30 days of support. The pricing section lists optional annual fees for ongoing support and updates.</p></details>
+        </div>
+      </section>
+      <section class="cta" id="contact">
+        <div><div class="kicker">Free demo</div><h2>Bring a question.</h2>
+        <p>Email Challa Priyankar with your document type and a time that works for you. Leave confidential files out.</p>
+        <p><a href="mailto:challapriyankar07@gmail.com">challapriyankar07@gmail.com</a></p></div>
+        <a class="button primary" href="mailto:challapriyankar07@gmail.com?subject=FileSays%20demo%20request">Book a free demo</a>
+      </section>
+    </div>
+  </main>
+  <footer><div class="shell"><span>FileSays · Built by Challa Priyankar</span><a href="./index.html">Portfolio</a></div></footer>
+  <script>
+    const shots = document.querySelector('#demo .shots');
+    const preview = document.querySelector('figure a');
+    const image = preview.querySelector('img');
+    const caption = document.querySelector('figcaption');
+    const views = [
+      ['dashboard', 'Library', 820, 'An empty FileSays library with the local model ready and the Add PDFs control.'],
+      ['upload', 'Upload', 820, 'FileSays indexes two passages from the uploaded manual.pdf.'],
+      ['question', 'Question', 820, 'The question field reads “What is the display code in the Oriole equipment manual?”'],
+      ['answer', 'Answer & source', 881, image.alt],
+      ['insufficient', 'Missing evidence', 936, 'Asked about staff parking allowances, FileSays reports “Insufficient evidence in the selected documents.”']
+    ];
+    for (const [file, label, height, description] of views) {
+      const button = document.createElement('button');
+      button.textContent = label;
+      button.setAttribute('aria-pressed', file === 'answer');
+      button.onclick = () => {
+        shots.querySelector('[aria-pressed=true]').setAttribute('aria-pressed', false);
+        button.setAttribute('aria-pressed', true);
+        preview.href = image.src = 'assets/filesays/' + file + '.png';
+        image.height = height;
+        image.alt = caption.textContent = description;
+      };
+      shots.append(button);
+    }
+    shots.hidden = false;
+
+    const fields = document.querySelector('.fields');
+    const result = document.querySelector('output');
+    let format, currency;
+    const markets = document.querySelectorAll('#markets button');
+    const prices = document.querySelectorAll('[data-uk]');
+    prices.forEach(el => el.dataset.india = el.textContent);
+    function selectRegion(region) {
+      const uk = region === 'uk';
+      const symbol = uk ? '£' : '₹';
+      if (currency && currency !== symbol) {
+        for (const input of [...fields.querySelectorAll('input')].slice(2)) input.value = '';
+      }
+      currency = symbol;
+      format = new Intl.NumberFormat(uk ? 'en-GB' : 'en-IN', {maximumFractionDigits: 2});
+      markets.forEach(button => button.setAttribute('aria-pressed', button.dataset.region === region));
+      prices.forEach(el => el.textContent = el.dataset[region]);
+      calculate();
+    }
+    markets.forEach(button => button.onclick = () => {
+      selectRegion(button.dataset.region);
+      try { localStorage.setItem('filesays-region', button.dataset.region); } catch {}
+    });
+    function calculate() {
+      const inputs = [...fields.querySelectorAll('input')];
+      if (inputs.some(input => !input.validity.valid || !input.value)) {
+        result.textContent = 'Enter valid values in all four fields to estimate payback.';
+        return;
+      }
+      const [people, minutes, rate, cost] = inputs.map(input => input.valueAsNumber);
+      const hours = people * minutes / 60 * 22;
+      const value = hours * rate;
+      const months = value ? cost / value : 0;
+      if (![hours, value, months].every(Number.isFinite)) {
+        result.textContent = 'Values are too large to calculate.';
+        return;
+      }
+      result.textContent = format.format(hours) + ' hours per month · ' + currency + format.format(value)
+        + ' monthly productivity value · ' + (value ? format.format(months) + ' months to payback' : 'Payback unavailable');
+    }
+    fields.addEventListener('input', calculate);
+    let region = 'india';
+    try { if (localStorage.getItem('filesays-region') === 'uk') region = 'uk'; } catch {}
+    selectRegion(region);
+    if (region === 'uk') document.querySelectorAll('.fields input')[2].value = '';
+  </script>
+</body>
+</html>
